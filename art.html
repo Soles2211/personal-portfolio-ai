@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chango&family=Nunito+Sans:ital,wght@0,400;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet" />
+  <title>Art Portfolio — Solea Miller</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --bg-alt: #f0ece6;
+      --text: #1a1410;
+      --text-muted: #7a6e65;
+      --lavender: #c8b4f0;
+      --lavender-dark: #7c5cbf;
+      --lavender-bg: #f2eefb;
+      --border: rgba(0,0,0,0.1);
+      --radius: 8px;
+      --font-display: "Chango", sans-serif;
+      --font-body: "Nunito Sans", sans-serif;
+      --font-serif: "Newsreader", serif;
+    }
+    [data-theme="dark"] {
+      --bg: #100e0c;
+      --bg-alt: #1c1815;
+      --text: #f0ece6;
+      --text-muted: #9a9087;
+      --lavender: #9b7fd4;
+      --lavender-dark: #c8b4f0;
+      --lavender-bg: #16131e;
+      --border: rgba(255,255,255,0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.6;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    /* ── MINIMAL HEADER ── */
+    .art-header {
+      padding: 24px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .back-logo {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--lavender-dark);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.15s;
+    }
+    .back-logo:hover { opacity: 0.7; }
+    .back-logo .arrow { font-family: var(--font-body); font-size: 1rem; }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-btn {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: background 0.15s;
+    }
+    .theme-btn:hover { background: var(--bg-alt); }
+
+    /* ── GALLERY ── */
+    .gallery-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 52px 40px 80px;
+    }
+
+    .gallery-intro {
+      margin-bottom: 56px;
+    }
+
+    .gallery-intro h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .gallery-intro p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      max-width: 400px;
+    }
+
+    /* Year group */
+    .year-group { margin-bottom: 64px; }
+
+    .year-label {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      color: var(--lavender-dark);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .year-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 28px 24px;
+    }
+
+    /* Art piece */
+    .art-piece { display: flex; flex-direction: column; gap: 10px; }
+
+    .art-frame {
+      aspect-ratio: var(--ratio, 1);
+      background: var(--bg-alt);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .art-frame:hover {
+      transform: scale(1.015);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+    }
+
+    .art-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Placeholder art using CSS — shown when no image */
+    .art-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .art-placeholder svg {
+      width: 60%;
+      height: 60%;
+      opacity: 0.18;
+    }
+
+    .art-caption { padding: 0 2px; }
+
+    .art-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.97rem;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 3px;
+    }
+
+    .art-series {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--lavender-dark);
+      margin-bottom: 2px;
+    }
+
+    .art-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+
+    .lightbox-inner {
+      max-width: 800px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .lightbox-img {
+      max-height: 70vh;
+      max-width: 100%;
+      border-radius: 4px;
+      object-fit: contain;
+    }
+
+    .lightbox-placeholder {
+      width: 400px;
+      max-width: 100%;
+      aspect-ratio: 1;
+      background: #1e1e1e;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-placeholder svg { width: 40%; height: 40%; opacity: 0.15; color: #fff; }
+
+    .lightbox-caption {
+      text-align: center;
+      color: rgba(255,255,255,0.75);
+    }
+
+    .lightbox-caption .art-title { color: #fff; font-size: 1.1rem; }
+    .lightbox-caption .art-meta { color: rgba(255,255,255,0.55); }
+    .lightbox-caption .art-series { color: var(--lavender); }
+
+    .lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      background: none;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      font-size: 1.2rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+    .lightbox-close:hover { background: rgba(255,255,255,0.1); }
+
+    @media (max-width: 640px) {
+      .art-header { padding: 16px 20px; }
+      .gallery-wrap { padding: 36px 20px 60px; }
+      .year-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 20px 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .art-frame, .art-frame:hover { transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="art-header">
+    <a href="index.html" class="back-logo">
+      <span class="arrow">←</span> SM.
+    </a>
+    <div class="header-right">
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <div class="gallery-wrap">
+    <div class="gallery-intro">
+      <h1>Selected works</h1>
+      <p>Paintings, prints, and mixed media — organized by year.</p>
+    </div>
+
+    <!-- 2023 -->
+    <section class="year-group">
+      <div class="year-label">2023</div>
+      <div class="year-grid">
+
+        <article class="art-piece" data-title="Stillwater No. 3" data-series="Stillwater Series" data-meta="16 × 20 in · oil on canvas">
+          <div class="art-frame" style="--ratio:4/5" role="button" tabindex="0" aria-label="View Stillwater No. 3">
+            <div class="art-placeholder">
+              <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="10" y="10" width="80" height="80" rx="2"/>
+                <circle cx="35" cy="38" r="10"/>
+                <path d="M10 65 L30 45 L50 58 L70 38 L90 55 V90 H10Z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="art-caption">
+            <div class="art-series">Stillwater Series</div>
+            <div class="art-title">Stillwater No. 3</div>
+            <div class="art-meta">16 × 20 in · oil on canvas</div>
+          </div>
+        </article>
+
+        <article class="art-piece" data-title="Burnt Afternoon" data-series="" data-meta="11 × 14 in · acrylic on canvas board">
+          <div class="art-frame" style="--ratio:11/14" role="button" tabindex="0" aria-label="View Burnt Afternoon">
+            <div class="art-placeholder">
+              <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="50" cy="50" r="38"/>
+                <circle cx="50" cy="50" r="22"/>
+                <line x1="50" y1="12" x2="50" y2="88"/>
+                <line x1="12" y1="50" x2="88" y2="50"/>
+              </svg>
+            </div>
+          </div>
+          <div class="art-caption">
+            <div class="art-title">Burnt Afternoon</div>
+            <div class="art-meta">11 × 14 in · acrylic on canvas board</div>
+          </div>
+        </article>
+
+        <article class="art-piece" data-title="Interior with Blue Chair" data-series="Interior Studies" data-meta="18 × 24 in · gouache on paper">
+          <div class="art-frame" style="--ratio:3/4" role="button" tabindex="0" aria-label="View Interior with Blue Chair">
+            <div class="art-placeholder">
+              <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="10" y="10" width="80" height="80" rx="2"/>
+                <rect x="30" y="50" width="40" height="30" rx="2"/>
+                <rect x="35" y="30" width="30" height="20" rx="1"/>
+                <line x1="35" y1="80" x2="35" y2="90"/>
+                <line x1="65" y1="80" x2="65" y2="90"/>
+              </svg>
+            </div>
+          </div>
+          <div class="art-caption">
+            <div class="art-series">Interior Studies</div>
+            <div class="art-title">Interior with Blue Chair</div>
+            <div class="art-meta">18 × 24 in · gouache on paper</div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 2022 -->
+    <section class="year-group">
+      <div class="year-label">2022</div>
+      <div class="year-grid">
+
+        <article class="art-piece" data-title="Fragments of Life" data-series="Self Portrait" data-meta="12 × 16 in · acrylic on canvas">
+          <div class="art-frame" style="--ratio:3/4" role="button" tabindex="0" aria-label="View Fragments of Life">
+            <div class="art-placeholder">
+              <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="50" cy="35" r="18"/>
+                <path d="M20 90 Q20 60 50 60 Q80 60 80 90"/>
+              </svg>
+            </div>
+          </div>
+          <div class="art-caption">
+            <div class="art-series">Self Portrait Series</div>
+            <div class="art-title">Fragments of Life</div>
+            <div class="art-meta">12 × 16 in · acrylic on canvas</div>
+          </div>
+        </article>
+
+        <article class="art-piece" data-title="Root Systems" data-series="Root Systems" data-meta="24 × 24 in · mixed media on board">
+          <div class="art-frame" style="--ratio:1" role="button" tabindex="0" aria-label="View Root Systems">
+            <div class="art-placeholder">
+              <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                <line x1="50" y1="10" x2="50" y2="90"/>
+                <path d="M50 50 Q30 40 15 55"/>
+                <path d="M50 50 Q70 40 85 55"/>
+                <path d="M50 70 Q35 65 22 75"/>
+                <path d="M50 70 Q65 65 78 75"/>
+                <path d="M50 35 Q38 28 28 35"/>
+                <path d="M50 35 Q62 28 72 35"/>
+              </svg>
+            </div>
+          </div>
+          <div class="art-caption">
+            <div class="art-series">Root Systems</div>
+            <div class="art-title">Root Systems I</div>
+            <div class="art-meta">24 × 24 in · mixed media on board</div>
+          </div>
+        </article>
+
+        <article class="art-piece" data-title="Golden Hour, Twice" data-series="" data-meta="9 × 12 in · watercolor on paper">
+          <div class="art-frame" style="--ratio:9/12" role="button" tabindex="0" aria-label="View Golden Hour, Twice">
+            <div class="art-placeholder">
+              <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                <line x1="10" y1="55" x2="90" y2="55"/>
+                <circle cx="50" cy="42" r="14"/>
+                <path d="M10 75 Q30 62 50 68 Q70 74 90 62"/>
+                <path d="M10 85 Q30 70 50 78 Q70 86 90 72"/>
+              </svg>
+            </div>
+          </div>
+          <div class="art-caption">
+            <div class="art-title">Golden Hour, Twice</div>
+            <div class="art-meta">9 × 12 in · watercolor on paper</div>
+          </div>
+        </article>
+
+        <article class="art-piece" data-title="The Weight of Color" data-series="Self Portrait" data-meta="20 × 20 in · acrylic on canvas">
+          <div class="art-frame" style="--ratio:1" role="button" tabindex="0" aria-label="View The Weight of Color">
+            <div class="art-placeholder">
+              <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="15" y="15" width="30" height="30" rx="2"/>
+                <rect x="55" y="15" width="30" height="30" rx="2"/>
+                <rect x="15" y="55" width="30" height="30" rx="2"/>
+                <rect x="55" y="55" width="30" height="30" rx="2"/>
+              </svg>
+            </div>
+          </div>
+          <div class="art-caption">
+            <div class="art-series">Self Portrait Series</div>
+            <div class="art-title">The Weight of Color</div>
+            <div class="art-meta">20 × 20 in · acrylic on canvas</div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 2021 -->
+    <section class="year-group">
+      <div class="year-label">2021</div>
+      <div class="year-grid">
+
+        <article class="art-piece" data-title="First Light" data-series="" data-meta="8 × 10 in · oil on canvas panel">
+          <div class="art-frame" style="--ratio:4/5" role="button" tabindex="0" aria-label="View First Light">
+            <div class="art-placeholder">
+              <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M10 80 Q25 55 40 65 Q55 75 70 50 Q80 35 90 40"/>
+                <line x1="10" y1="85" x2="90" y2="85"/>
+              </svg>
+            </div>
+          </div>
+          <div class="art-caption">
+            <div class="art-title">First Light</div>
+            <div class="art-meta">8 × 10 in · oil on canvas panel</div>
+          </div>
+        </article>
+
+        <article class="art-piece" data-title="Study in Terracotta" data-series="" data-meta="5 × 7 in · gouache on paper">
+          <div class="art-frame" style="--ratio:5/7" role="button" tabindex="0" aria-label="View Study in Terracotta">
+            <div class="art-placeholder">
+              <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                <ellipse cx="50" cy="50" rx="30" ry="38"/>
+                <line x1="20" y1="50" x2="80" y2="50"/>
+              </svg>
+            </div>
+          </div>
+          <div class="art-caption">
+            <div class="art-title">Study in Terracotta</div>
+            <div class="art-meta">5 × 7 in · gouache on paper</div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork viewer">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+    <div class="lightbox-inner">
+      <div class="lightbox-placeholder" id="lightboxPlaceholder">
+        <svg viewBox="0 0 100 100" fill="none" stroke="white" stroke-width="1.5">
+          <rect x="10" y="10" width="80" height="80" rx="2"/>
+          <circle cx="35" cy="38" r="10"/>
+          <path d="M10 65 L30 45 L50 58 L70 38 L90 55 V90 H10Z"/>
+        </svg>
+      </div>
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    // Theme
+    const toggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    const saved = localStorage.getItem('theme') || 'light';
+    html.setAttribute('data-theme', saved);
+    toggle.textContent = saved === 'dark' ? '☀️' : '🌙';
+    toggle.addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      toggle.textContent = next === 'dark' ? '☀️' : '🌙';
+      localStorage.setItem('theme', next);
+    });
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lbClose = document.getElementById('lightboxClose');
+    const lbCaption = document.getElementById('lightboxCaption');
+
+    document.querySelectorAll('.art-piece').forEach(piece => {
+      const frame = piece.querySelector('.art-frame');
+      frame.addEventListener('click', () => openLightbox(piece));
+      frame.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' ') openLightbox(piece); });
+    });
+
+    function openLightbox(piece) {
+      const title = piece.dataset.title || '';
+      const series = piece.dataset.series || '';
+      const meta = piece.dataset.meta || '';
+      lbCaption.innerHTML = `
+        ${series ? `<div class="art-series">${series}</div>` : ''}
+        <div class="art-title">${title}</div>
+        <div class="art-meta">${meta}</div>
+      `;
+      lightbox.classList.add('open');
+      lbClose.focus();
+    }
+
+    lbClose.addEventListener('click', () => lightbox.classList.remove('open'));
+    lightbox.addEventListener('click', e => { if(e.target === lightbox) lightbox.classList.remove('open'); });
+    document.addEventListener('keydown', e => { if(e.key === 'Escape') lightbox.classList.remove('open'); });
+  </script>
+</body>
+</html>

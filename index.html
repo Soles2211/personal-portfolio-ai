@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chango&family=Nunito+Sans:ital,wght@0,400;0,600;1,400&family=Newsreader:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <title>Solea Miller</title>
+  <style>
+    :root {
+      --bg: #f6ece4;
+      --bg-alt: #ede0d4;
+      --text: #1e130b;
+      --text-muted: #7a5c46;
+      --primary: #6e4421;
+      --accent: #bf6b2b;
+      --accent-light: #e8966a;
+      --lavender: #c8b4f0;
+      --lavender-dark: #7c5cbf;
+      --lavender-bg: #ede8f8;
+      --border: rgba(110,68,33,0.22);
+      --shadow: 4px 6px 0px 2px var(--primary);
+      --shadow-sm: 2px 3px 0px 1px var(--primary);
+      --radius: 14px;
+      --font-display: "Chango", sans-serif;
+      --font-body: "Nunito Sans", sans-serif;
+      --font-serif: "Newsreader", serif;
+    }
+    [data-theme="dark"] {
+      --bg: #1a0f08;
+      --bg-alt: #261810;
+      --text: #f2e4d8;
+      --text-muted: #c49678;
+      --primary: #e8966a;
+      --accent: #d97e3a;
+      --accent-light: #e8966a;
+      --lavender: #9b7fd4;
+      --lavender-dark: #c8b4f0;
+      --lavender-bg: #1e1828;
+      --border: rgba(232,150,106,0.22);
+      --shadow: 4px 6px 0px 2px var(--accent);
+      --shadow-sm: 2px 3px 0px 1px var(--accent);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    ul { list-style: none; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    /* ── LANDING ── */
+    .landing {
+      width: 100%;
+      max-width: 560px;
+      padding: 40px 24px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .theme-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--bg-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      cursor: pointer;
+      color: var(--primary);
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: box-shadow 0.2s;
+      box-shadow: var(--shadow-sm);
+      z-index: 200;
+    }
+    .theme-btn:hover { box-shadow: var(--shadow); }
+
+    /* Profile card */
+    .profile-card {
+      background: var(--lavender-bg);
+      border: 2px solid var(--lavender);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 36px 32px 32px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      text-align: center;
+    }
+
+    .profile-pic {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 3px solid var(--lavender);
+      background: var(--lavender-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--lavender);
+      overflow: hidden;
+    }
+    .profile-pic img { width: 100%; height: 100%; object-fit: cover; }
+
+    .profile-greeting {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .profile-hi {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+    }
+
+    .profile-name {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--lavender-dark);
+      line-height: 1.1;
+    }
+
+    .profile-title {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+
+    /* Social links */
+    .social-links {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--lavender-dark);
+      text-decoration: none;
+      background: var(--bg);
+      border: 1.5px solid var(--lavender);
+      border-radius: 8px;
+      padding: 6px 12px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .social-link:hover { box-shadow: var(--shadow-sm); transform: translate(-1px,-1px); }
+    .social-link svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    /* Nav buttons */
+    .nav-buttons {
+      display: flex;
+      gap: 16px;
+      width: 100%;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      flex: 1;
+      min-width: 160px;
+      max-width: 220px;
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      border: 2px solid var(--primary);
+      background: var(--bg-alt);
+      text-decoration: none;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s, transform 0.2s, background 0.2s;
+      cursor: pointer;
+    }
+    .nav-pill:hover { box-shadow: var(--shadow); transform: translate(-2px,-2px); }
+
+    .nav-pill-icon { font-size: 1.8rem; margin-bottom: 6px; }
+    .nav-pill-label {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+      display: block;
+    }
+    .nav-pill-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .nav-pill.art { border-color: var(--lavender-dark); }
+    .nav-pill.art .nav-pill-label { color: var(--lavender-dark); }
+    .nav-pill.art:hover { border-color: var(--lavender-dark); }
+  </style>
+</head>
+<body>
+  <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+
+  <main class="landing">
+    <div class="profile-card">
+      <div class="profile-pic">🌿</div>
+      <div class="profile-greeting">
+        <span class="profile-hi">Hi! I'm</span>
+        <h1 class="profile-name">Solea Miller</h1>
+        <p class="profile-title">artist &amp; web developer</p>
+      </div>
+
+      <div class="social-links">
+        <a href="https://bsky.app" target="_blank" class="social-link" aria-label="Bluesky">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.204-.659-.299-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg>
+          Bluesky
+        </a>
+        <a href="mailto:soleamiller@gmail.com" class="social-link" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+          Email
+        </a>
+        <a href="https://www.linkedin.com/in/solea-miller/" target="_blank" class="social-link" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <a href="art.html" class="nav-pill art">
+        <div class="nav-pill-icon">🎨</div>
+        <span class="nav-pill-label">Art Portfolio</span>
+        <span class="nav-pill-sub">Paintings &amp; mixed media</span>
+      </a>
+      <a href="webdev.html" class="nav-pill">
+        <div class="nav-pill-icon">💻</div>
+        <span class="nav-pill-label">Web Dev</span>
+        <span class="nav-pill-sub">Projects &amp; skills</span>
+      </a>
+    </div>
+  </main>
+
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    const saved = localStorage.getItem('theme') || 'light';
+    html.setAttribute('data-theme', saved);
+    toggle.textContent = saved === 'dark' ? '☀️' : '🌙';
+    toggle.addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      toggle.textContent = next === 'dark' ? '☀️' : '🌙';
+      localStorage.setItem('theme', next);
+    });
+  </script>
+</body>
+</html>
